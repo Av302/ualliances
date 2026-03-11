@@ -1,0 +1,11 @@
+{
+    "nav": {
+        "home": "Home",
+        "about": "About",
+        "contact": "Contact"
+    },
+    "home": {
+        "title": "Welcome to Our Company",
+        "desc": "Global corporate excellence."
+    }
+}

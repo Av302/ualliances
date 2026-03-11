@@ -1,0 +1,411 @@
+@import "tailwindcss";
+
+/* =========================================================
+   🎨 DESIGN TOKENS — BRAND & COLOR SYSTEM
+   ========================================================= */
+
+:root {
+  /* Brand */
+  --color-brand-primary: #FFAA22;
+  --color-brand-primary-dark: #8F6114;
+  --color-brand-accent-light: #FFE1A8;
+  --color-brand-accent: #FCCE94;
+
+  /* Base Neutrals */
+  --color-bg-surface: #FFF6EE;
+  --color-bg-white: #FFFFFF;
+  --color-bg-dark: #002244;
+  --color-text-primary: #002244;
+  --color-text-inverse: #FFFFFF;
+  --color-gray: #D9D9D9;
+
+  /* Accent */
+  --color-accent-blue: #2569AA;
+
+  /* RGB Helpers */
+  --rgb-brand-primary: 245, 166, 35;
+  --rgb-text-primary: 15, 42, 68;
+  --rgb-bg-surface: 255, 246, 238;
+  --rgb-bg-white: 255, 255, 255;
+}
+
+/* =========================================================
+   🌗 ALTERNATE THEME (READY FOR FUTURE THEMES)
+   ========================================================= */
+
+html[data-theme="alt"] {
+  --color-brand-primary: #FFFFFF;
+  --color-text-primary: #FFF6EE;
+  --color-bg-surface: #0F2A44;
+  --color-bg-white: #0F2A44;
+
+  --rgb-brand-primary: 255, 255, 255;
+  --rgb-text-primary: 255, 246, 238;
+  --rgb-bg-surface: 15, 42, 68;
+}
+
+/* =========================================================
+   🌈 GRADIENT SYSTEM
+   ========================================================= */
+
+:root {
+  --gradient-brand-main: linear-gradient(180deg,
+      var(--color-brand-primary) 0%,
+      var(--color-brand-primary-dark) 100%);
+
+  --gradient-brand-soft: linear-gradient(0deg,
+      var(--color-brand-accent-light) 0%,
+      var(--color-brand-primary) 100%);
+
+  --gradient-accent-blue: linear-gradient(0deg,
+      var(--color-accent-blue) 0%,
+      var(--color-text-primary) 100%);
+
+  --gradient-cta-hover: linear-gradient(0deg, #FFFFFF 0%, #999999 100%);
+
+  --gradient-surface-fade-down: linear-gradient(180deg,
+      var(--color-bg-surface) 0%,
+      var(--color-bg-white) 100%);
+
+  --gradient-surface-fade-up: linear-gradient(180deg,
+      var(--color-bg-white) 0%,
+      var(--color-bg-surface) 100%);
+
+  --gradient-surface-fade-full: linear-gradient(180deg,
+      var(--color-bg-surface) 0%,
+      var(--color-bg-white) 50%,
+      var(--color-bg-surface) 100%);
+
+  --gradient-trust-section: linear-gradient(180deg,
+      rgba(255, 246, 238, 1) 0%,
+      rgba(255, 246, 238, 0) 38%,
+      rgba(255, 246, 238, 1) 100%);
+
+  --gradient-solution-section: linear-gradient(180deg,
+      var(--color-bg-surface) 0%,
+      var(--color-brand-primary) 50%,
+      var(--color-bg-surface) 100%);
+}
+
+/* =========================================================
+   🌍 BASE STYLES
+   ========================================================= */
+
+body {
+  background-color: var(--color-bg-surface);
+  color: var(--color-text-primary);
+  font-family: var(--font-sans);
+}
+
+/* =========================================================
+   🧩 SURFACE UTILITIES
+   ========================================================= */
+
+@utility bg-surface {
+  background-color: var(--color-bg-surface);
+}
+
+@utility bg-white {
+  background-color: var(--color-bg-white);
+}
+
+@utility bg-gray {
+  background-color: var(--color-gray);
+}
+
+@utility bg-primary {
+  background-color: var(--color-brand-primary);
+}
+
+@utility bg-dark {
+  background-color: var(--color-bg-dark);
+}
+
+@utility text-primary {
+  color: var(--color-text-primary);
+}
+
+@utility text-inverse {
+  color: var(--color-text-inverse);
+}
+
+@utility text-brand {
+  color: var(--color-brand-primary);
+}
+
+@utility border-primary {
+  border-color: var(--color-brand-primary);
+}
+
+@utility border-inverse {
+  border-color: var(--color-text-inverse);
+}
+
+@utility border-soft {
+  border-color: rgba(var(--rgb-text-primary), 0.1);
+}
+
+@utility border-primary-dark {
+  border-color: var(--color-text-primary);
+}
+
+@utility border-gray {
+  border-color: var(--color-gray);
+}
+
+@utility bg-brand {
+  background-color: var(--color-brand-primary);
+}
+
+/* =========================================================
+   🌊 SECTION BACKGROUNDS
+   ========================================================= */
+
+@utility bg-surface-fade-down {
+  background: var(--gradient-surface-fade-down);
+}
+
+@utility bg-surface-fade-up {
+  background: var(--gradient-surface-fade-up);
+}
+
+@utility bg-surface-fade-full {
+  background: var(--gradient-surface-fade-full);
+}
+
+@utility bg-trust-section {
+  background: var(--gradient-trust-section);
+}
+
+@utility bg-solution-section {
+  background: var(--gradient-solution-section);
+}
+
+/* =========================================================
+   🔘 BUTTON SYSTEM
+   ========================================================= */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+@utility btn-base {
+  position: relative;
+  overflow: hidden;
+  border-radius: 9999px;
+  font-weight: 600;
+  transition: all 300ms ease;
+}
+
+/* Dark → Blue Gradient Button */
+@utility btn-primary {
+  @apply btn-base text-inverse;
+  background-color: var(--color-text-primary);
+}
+
+.btn-primary::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--gradient-accent-blue);
+  opacity: 0;
+  transition: opacity 500ms ease-in-out;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.btn-primary:hover::before {
+  opacity: 1;
+}
+
+.btn-primary>* {
+  position: relative;
+  z-index: 1;
+}
+
+/* Gold Hover Button */
+@utility btn-brand-hover {
+  @apply btn-base;
+  background-color: var(--color-brand-primary);
+}
+
+.btn-brand-hover::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--gradient-brand-soft);
+  opacity: 0;
+  transition: opacity 500ms ease-in-out;
+  z-index: 0;
+}
+
+.btn-brand-hover:hover::before {
+  opacity: 1;
+}
+
+.btn-brand-hover>* {
+  position: relative;
+  z-index: 1;
+}
+
+/* CTA Light Button */
+@utility btn-cta {
+  @apply btn-base;
+  background-color: var(--color-bg-white);
+  color: var(--color-text-primary);
+}
+
+.btn-cta::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--gradient-cta-hover);
+  opacity: 0;
+  transition: opacity 500ms ease-in-out;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.btn-cta:hover::before {
+  opacity: 1;
+}
+
+.btn-cta>* {
+  position: relative;
+  z-index: 1;
+}
+
+
+
+/* =========================================================
+   ⭕ ICON CIRCLE BUTTON
+   ========================================================= */
+
+.icon-circle {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 9999px;
+  background-color: var(--color-brand-primary);
+  color: var(--color-text-primary);
+  overflow: hidden;
+}
+
+.icon-circle::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--gradient-brand-soft);
+  opacity: 0;
+  transition: opacity 400ms ease-in-out;
+}
+
+.icon-circle:hover::before {
+  opacity: 1;
+}
+
+.icon-circle svg {
+  position: relative;
+  z-index: 1;
+  transition: transform 300ms ease;
+}
+
+.icon-circle:hover svg {
+  transform: rotate(45deg) translateX(2px);
+}
+
+/* =========================================================
+   🎞️ CAROUSEL EDGE FADES
+   ========================================================= */
+
+.edge-fade-left {
+  background: linear-gradient(to right,
+      var(--color-bg-surface) 0%,
+      rgba(var(--rgb-bg-surface), 0.9) 25%,
+      rgba(var(--rgb-bg-surface), 0) 100%);
+}
+
+.edge-fade-right {
+  background: linear-gradient(to left,
+      var(--color-bg-surface) 0%,
+      rgba(var(--rgb-bg-surface), 0.9) 25%,
+      rgba(var(--rgb-bg-surface), 0) 100%);
+}
+
+.edge-fade-left-white {
+  background: linear-gradient(to right,
+      var(--color-bg-white) 0%,
+      rgba(var(--rgb-bg-white), 0.9) 25%,
+      rgba(var(--rgb-bg-white), 0) 100%);
+}
+
+.edge-fade-right-white {
+  background: linear-gradient(to left,
+      var(--color-bg-white) 0%,
+      rgba(var(--rgb-bg-white), 0.9) 25%,
+      rgba(var(--rgb-bg-white), 0) 100%);
+}
+
+/* =========================================================
+   🔄 SHARED HOVER EFFECTS
+   ========================================================= */
+
+.group:hover .arrow-icon,
+.group:hover .arrow-rotate {
+  transform: rotate(45deg);
+}
+
+.bg-icon-circle {
+  position: relative;
+  overflow: hidden;
+}
+
+/* =========================================================
+   🏃‍♂️ CUSTOM ANIMATIONS
+   ========================================================= */
+
+@keyframes border-dash-animation {
+  from {
+    stroke-dashoffset: 0px;
+  }
+
+  to {
+    stroke-dashoffset: -28px;
+  }
+}
+
+.animate-border-dash {
+  animation: border-dash-animation 1.2s linear infinite;
+}
+
+.bg-icon-circle::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--gradient-accent-blue);
+  opacity: 0;
+  transition: opacity 400ms ease-in-out;
+}
+
+.group:hover .bg-icon-circle::before {
+  opacity: 1;
+}

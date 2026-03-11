@@ -1,0 +1,31 @@
+{
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@/*": [
+        "src/*"
+      ],
+      "@app/*": [
+        "src/app/*"
+      ],
+      "@components/*": [
+        "src/app/components/*"
+      ],
+      "@sections/*": [
+        "src/app/components/sections/*"
+      ],
+      "@layout/*": [
+        "src/app/components/layout/*"
+      ],
+      "@ui/*": [
+        "src/app/components/ui/*"
+      ],
+      "@shared/*": [
+        "src/app/components/shared/*"
+      ],
+      "@lib/*": [
+        "src/app/lib/*"
+      ]
+    }
+  }
+}
