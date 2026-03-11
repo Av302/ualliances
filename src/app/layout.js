@@ -80,11 +80,11 @@ export default async function RootLayout({ children }) {
       <body>
         <OrganizationJsonLd />
         <WebSiteJsonLd />
-        {/* <GreetingLoaderWrapper> */}
+        <GreetingLoaderWrapper>
         <SmoothScrollProvider>
           {children}
         </SmoothScrollProvider>
-        {/* </GreetingLoaderWrapper> */}
+        </GreetingLoaderWrapper>
       </body>
     </html>
   );
